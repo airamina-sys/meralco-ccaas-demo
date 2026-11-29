@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meralco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a1a;
+            background: #f5f5f5;
+        }
+
+        /* ---- Header ---- */
+        .header-wrap {
+            background: #fff;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 50px;
+            padding: 10px 12px 10px 24px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+        }
+        .logo-mark svg { width: 100%; height: 100%; }
+        .logo-wordmark {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .main-nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        .main-nav a:hover { background: #f5f5f5; color: #000; }
+        .nav-chevron::after {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-right: 1.5px solid #888;
+            border-bottom: 1.5px solid #888;
+            transform: rotate(45deg);
+            margin-left: 5px;
+            vertical-align: middle;
+            margin-bottom: 2px;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .header-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #e5e5e5;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #555;
+        }
+        .header-icon-btn:hover { background: #f5f5f5; border-color: #ccc; }
+        .header-icon-btn svg { width: 18px; height: 18px; }
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid #e5e5e5;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+        }
+        .lang-btn:hover { background: #f5f5f5; }
+
+        /* ---- Hero / Banner Slider ---- */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg,
+                    rgba(15,10,30,0.75) 0%,
+                    rgba(15,10,30,0.4) 40%,
+                    rgba(15,10,30,0.15) 70%,
+                    rgba(15,10,30,0.1) 100%
+                ),
+                linear-gradient(to right,
+                    #0a0a1a 0%,
+                    #1a1535 20%,
+                    #2a2040 35%,
+                    #3d2a2a 50%,
+                    #5a3520 60%,
+                    #8b5e20 70%,
+                    #c48520 78%,
+                    #e8a030 85%,
+                    #d08828 90%,
+                    #2a2535 100%
+                );
+        }
+        .hero-buildings {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 350px;
+            background:
+                linear-gradient(to top, rgba(10,10,26,0.9) 0%, transparent 60%),
+                repeating-linear-gradient(90deg,
+                    transparent 0px, transparent 40px,
+                    rgba(200,170,100,0.03) 40px, rgba(200,170,100,0.03) 42px
+                );
+        }
+        .hero-skyline {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            right: 0;
+            height: 300px;
+        }
+        .building {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(to top, #0d0d1a, #1a1a2e);
+            border-radius: 2px 2px 0 0;
+        }
+        .building::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            background:
+                repeating-linear-gradient(0deg,
+                    transparent 0px, transparent 8px,
+                    rgba(255,200,80,0.08) 8px, rgba(255,200,80,0.08) 10px
+                ),
+                repeating-linear-gradient(90deg,
+                    transparent 0px, transparent 10px,
+                    rgba(255,200,80,0.06) 10px, rgba(255,200,80,0.06) 12px
+                );
+        }
+        .b1 { left: 5%; width: 60px; height: 180px; }
+        .b2 { left: 10%; width: 45px; height: 240px; }
+        .b3 { left: 16%; width: 70px; height: 200px; }
+        .b4 { left: 24%; width: 50px; height: 160px; }
+        .b5 { left: 30%; width: 80px; height: 270px; }
+        .b6 { left: 38%; width: 55px; height: 190px; }
+        .b7 { left: 45%; width: 65px; height: 230px; }
+        .b8 { left: 52%; width: 40px; height: 150px; }
+        .b9 { left: 58%; width: 75px; height: 260px; }
+        .b10 { left: 66%; width: 50px; height: 200px; }
+        .b11 { left: 72%; width: 60px; height: 180px; }
+        .b12 { left: 78%; width: 45px; height: 220px; }
+        .b13 { left: 84%; width: 70px; height: 170px; }
+        .b14 { left: 90%; width: 55px; height: 210px; }
+
+        .hero-light-trail {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            right: 0;
+            height: 80px;
+            overflow: hidden;
+        }
+        .light-trail {
+            position: absolute;
+            height: 3px;
+            border-radius: 2px;
+            filter: blur(1px);
+        }
+        .lt1 {
+            bottom: 30px;
+            left: -10%;
+            width: 120%;
+            background: linear-gradient(90deg, transparent, #e88a20, #f0a030, #e88a20, transparent);
+            transform: perspective(400px) rotateX(2deg);
+        }
+        .lt2 {
+            bottom: 40px;
+            left: -5%;
+            width: 110%;
+            background: linear-gradient(90deg, transparent, #cc7018, #e08828, #cc7018, transparent);
+            height: 2px;
+            transform: perspective(400px) rotateX(3deg);
+        }
+        .lt3 {
+            bottom: 20px;
+            left: -8%;
+            width: 115%;
+            background: linear-gradient(90deg, transparent, #ff9933, #ffaa44, #ff9933, transparent);
+            height: 2px;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 0 48px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .hero-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.15;
+            max-width: 520px;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.75);
+            max-width: 400px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+        .btn-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00843d;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-green:hover { background: #006d33; }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 3;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .dot.active { background: #fff; }
+        .dot:hover { background: rgba(255,255,255,0.6); }
+
+        /* ---- Help Section ---- */
+        .help-section {
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 56px 24px 48px;
+        }
+        .help-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 32px;
+        }
+        .help-cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+        .help-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+            aspect-ratio: 3/4;
+        }
+        .help-card:last-child {
+            aspect-ratio: auto;
+        }
+        .help-card:hover { transform: translateY(-4px); }
+        .help-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+        .card-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+        }
+        .help-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+        }
+        .help-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.3;
+        }
+        .help-card h3::after {
+            content: ' >';
+            font-weight: 400;
+        }
+
+        .hc-1 .help-card-bg {
+            background: linear-gradient(135deg, #e8e0d8, #d4c8b8);
+        }
+        .hc-1 .help-card-bg::before {
+            content: '';
+            position: absolute;
+            bottom: 20%;
+            left: 10%;
+            width: 80%;
+            height: 50%;
+            background: linear-gradient(135deg, #f0e8e0, #e0d4c8);
+            border-radius: 8px;
+            transform: rotate(-5deg);
+        }
+        .hc-2 .help-card-bg {
+            background: linear-gradient(135deg, #e0ddd8, #c8c4b8);
+        }
+        .hc-3 .help-card-bg {
+            background: linear-gradient(135deg, #d8e0d4, #b8c8b0);
+        }
+        .hc-4 .help-card-bg {
+            background: linear-gradient(135deg, #d4dce0, #b0c0c8);
+        }
+        .hc-5 .help-card-bg {
+            background: linear-gradient(135deg, #ddd8d4, #c0b8b0);
+        }
+
+        /* Person silhouettes via pseudo-elements */
+        .hc-1 .help-card-bg::after,
+        .hc-2 .help-card-bg::after,
+        .hc-5 .help-card-bg::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 60%;
+            height: 70%;
+        }
+        .hc-1 .help-card-bg::after {
+            left: 20%;
+            background: radial-gradient(ellipse at 50% 30%, rgba(100,80,60,0.3) 0%, transparent 60%);
+        }
+
+        /* ---- Announcements ---- */
+        .announcements {
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 16px 24px 56px;
+        }
+        .announce-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        .announce-main {
+            background: linear-gradient(135deg, #fff8f0, #fff0e0);
+            border: 1px solid #f0d8b8;
+            border-radius: 16px;
+            padding: 32px;
+        }
+        .announce-badge {
+            display: inline-block;
+            background: #e88a20;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .announce-main h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        .announce-main p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .announce-side { display: flex; flex-direction: column; gap: 12px; }
+        .announce-small {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1;
+        }
+        .announce-small h4 { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+        .announce-small p { font-size: 13px; color: #888; line-height: 1.4; }
+
+        /* ---- Footer ---- */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 48px 0 24px;
+        }
+        .footer-inner {
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .footer-col a {
+            display: block;
+            color: #999;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 4px 0;
+            transition: color 0.15s;
+        }
+        .footer-col a:hover { color: #fff; }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ---- Chat Button ---- */
+        .chat-nudge {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+        }
+        .chat-nudge-label {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            right: 0;
+            background: #fff;
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            white-space: nowrap;
+            animation: fadeInUp 0.4s ease 1.5s both;
+        }
+        .chat-nudge-label::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: 24px;
+            border: 7px solid transparent;
+            border-top-color: #fff;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #00843d;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,132,61,0.35);
+            transition: all 0.2s;
+        }
+        .chat-fab:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 24px rgba(0,132,61,0.45);
+        }
+        .chat-fab svg { width: 26px; height: 26px; fill: #fff; }
+
+        @media (max-width: 1024px) {
+            .help-cards { grid-template-columns: repeat(3, 1fr); }
+            .hero h1 { font-size: 36px; }
+        }
+        @media (max-width: 768px) {
+            .help-cards { grid-template-columns: repeat(2, 1fr); }
+            .main-nav { display: none; }
+            .announce-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header-wrap">
+        <div class="header-inner">
+            <div class="header-bar">
+                <a href="#" class="logo-area">
+                    <!-- Meralco M logo approximation -->
+                    <div class="logo-mark">
+                        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 32 C8 32, 10 10, 20 10 C24 10, 26 18, 20 24 C16 28, 20 10, 32 10"
+                                  stroke="#e88a20" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M6 32 C6 32, 10 8, 20 8 C26 8, 28 16, 22 22 C18 26, 22 8, 34 8"
+                                  stroke="#c0c0c0" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <span class="logo-wordmark">MERALCO</span>
+                </a>
+
+                <nav class="main-nav">
+                    <a href="#" class="nav-chevron">Residential</a>
+                    <a href="#" class="nav-chevron">Business</a>
+                    <a href="#" class="nav-chevron">Investors</a>
+                    <a href="#" class="nav-chevron">Governance</a>
+                    <a href="#" class="nav-chevron">Sustainability</a>
+                    <a href="#" class="nav-chevron">Media</a>
+                    <a href="#" class="nav-chevron">About</a>
+                    <a href="#">CSP</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="header-icon-btn" title="Accessibility">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </button>
+                    <button class="header-icon-btn" title="Search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </button>
+                    <button class="header-icon-btn" title="Account">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </button>
+                    <button class="header-icon-btn" title="Theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    </button>
+                    <button class="lang-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        EN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-skyline">
+            <div class="building b1"></div>
+            <div class="building b2"></div>
+            <div class="building b3"></div>
+            <div class="building b4"></div>
+            <div class="building b5"></div>
+            <div class="building b6"></div>
+            <div class="building b7"></div>
+            <div class="building b8"></div>
+            <div class="building b9"></div>
+            <div class="building b10"></div>
+            <div class="building b11"></div>
+            <div class="building b12"></div>
+            <div class="building b13"></div>
+            <div class="building b14"></div>
+        </div>
+        <div class="hero-light-trail">
+            <div class="light-trail lt1"></div>
+            <div class="light-trail lt2"></div>
+            <div class="light-trail lt3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-label">Regulatory Advisory</div>
+            <h1>Distribution Rate Updates this November</h1>
+            <p>Following the ERC-approved rate reset, there will be changes in your electricity bill starting November 2026.</p>
+            <a href="#" class="btn-green">Learn More</a>
+        </div>
+        <div class="hero-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </section>
+
+    <!-- What can we help you with -->
+    <section class="help-section">
+        <h2>What can we help you with?</h2>
+        <div class="help-cards">
+            <div class="help-card hc-1">
+                <div class="help-card-bg"></div>
+                <div class="card-gradient"></div>
+                <div class="help-card-content">
+                    <h3>Pay or View Your Bill</h3>
+                </div>
+            </div>
+            <div class="help-card hc-2">
+                <div class="help-card-bg"></div>
+                <div class="card-gradient"></div>
+                <div class="help-card-content">
+                    <h3>Understand Your Bill</h3>
+                </div>
+            </div>
+            <div class="help-card hc-3">
+                <div class="help-card-bg"></div>
+                <div class="card-gradient"></div>
+                <div class="help-card-content">
+                    <h3>Apply or Modify Service</h3>
+                </div>
+            </div>
+            <div class="help-card hc-4">
+                <div class="help-card-bg"></div>
+                <div class="card-gradient"></div>
+                <div class="help-card-content">
+                    <h3>Explore Energy Solutions</h3>
+                </div>
+            </div>
+            <div class="help-card hc-5">
+                <div class="help-card-bg"></div>
+                <div class="card-gradient"></div>
+                <div class="help-card-content">
+                    <h3>Report an Outage</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcements -->
+    <section class="announcements">
+        <div class="announce-grid">
+            <div class="announce-main">
+                <div class="announce-badge">Advisory</div>
+                <h3>Scheduled Maintenance &mdash; Quezon City District 2</h3>
+                <p>A preventive maintenance window is scheduled for November 25, 2026, from 1:00 AM to 5:00 AM. Affected areas include residential metering systems in QC District 2. We apologize for any inconvenience.</p>
+            </div>
+            <div class="announce-side">
+                <div class="announce-small">
+                    <h4>New Generation Rate for November</h4>
+                    <p>Generation charge adjusted to &#8369;5.48/kWh effective this billing cycle.</p>
+                </div>
+                <div class="announce-small">
+                    <h4>Holiday Payment Reminders</h4>
+                    <p>Payment centers may have adjusted hours during the holiday season.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>My Account</h4>
+                    <a href="#">View Bill</a>
+                    <a href="#">Payment Options</a>
+                    <a href="#">Usage History</a>
+                    <a href="#">Update Profile</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="#">New Connection</a>
+                    <a href="#">Transfer of Name</a>
+                    <a href="#">Meter Services</a>
+                    <a href="#">Net Metering</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Help & Support</h4>
+                    <a href="#">FAQs</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Report a Concern</a>
+                    <a href="#">Hotline: 16211</a>
+                </div>
+                <div class="footer-col">
+                    <h4>About Meralco</h4>
+                    <a href="#">Company Profile</a>
+                    <a href="#">Careers</a>
+                    <a href="#">News &amp; Advisories</a>
+                    <a href="#">Sustainability</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Manila Electric Company. All rights reserved.</span>
+                <span>Privacy Policy &nbsp;|&nbsp; Terms of Use</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat FAB (placeholder for Salesforce Messaging for Web) -->
+    <div class="chat-nudge" id="chatNudge">
+        <div class="chat-nudge-label">Need help with your bill?</div>
+        <button class="chat-fab" onclick="openChat()" title="Chat with us">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+        </button>
+    </div>
+
+    <script>
+        function openChat() {
+            // =====================================================
+            // SALESFORCE MESSAGING FOR WEB
+            // =====================================================
+            // Replace with your org's Messaging for Web snippet.
+            // The snippet auto-renders the Salesforce chat widget.
+            // Once active, remove the .chat-nudge div above.
+            //
+            // Snippet location in Setup:
+            //   Messaging Settings > Messaging for Web > Deployment > Code Snippet
+            //
+            alert('Salesforce Messaging for Web chat widget goes here.\n\nReplace with your org\'s embedded snippet code.');
+        }
+    </script>
+
+</body>
+</html>
