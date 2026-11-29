@@ -131,117 +131,15 @@
             position: absolute;
             inset: 0;
             background:
-                linear-gradient(135deg,
-                    rgba(15,10,30,0.75) 0%,
-                    rgba(15,10,30,0.4) 40%,
-                    rgba(15,10,30,0.15) 70%,
-                    rgba(15,10,30,0.1) 100%
-                ),
                 linear-gradient(to right,
-                    #0a0a1a 0%,
-                    #1a1535 20%,
-                    #2a2040 35%,
-                    #3d2a2a 50%,
-                    #5a3520 60%,
-                    #8b5e20 70%,
-                    #c48520 78%,
-                    #e8a030 85%,
-                    #d08828 90%,
-                    #2a2535 100%
-                );
-        }
-        .hero-buildings {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 350px;
-            background:
-                linear-gradient(to top, rgba(10,10,26,0.9) 0%, transparent 60%),
-                repeating-linear-gradient(90deg,
-                    transparent 0px, transparent 40px,
-                    rgba(200,170,100,0.03) 40px, rgba(200,170,100,0.03) 42px
-                );
-        }
-        .hero-skyline {
-            position: absolute;
-            bottom: 60px;
-            left: 0;
-            right: 0;
-            height: 300px;
-        }
-        .building {
-            position: absolute;
-            bottom: 0;
-            background: linear-gradient(to top, #0d0d1a, #1a1a2e);
-            border-radius: 2px 2px 0 0;
-        }
-        .building::before {
-            content: '';
-            position: absolute;
-            inset: 4px;
-            background:
-                repeating-linear-gradient(0deg,
-                    transparent 0px, transparent 8px,
-                    rgba(255,200,80,0.08) 8px, rgba(255,200,80,0.08) 10px
+                    rgba(10,8,20,0.8) 0%,
+                    rgba(10,8,20,0.5) 35%,
+                    rgba(10,8,20,0.15) 60%,
+                    rgba(10,8,20,0.1) 100%
                 ),
-                repeating-linear-gradient(90deg,
-                    transparent 0px, transparent 10px,
-                    rgba(255,200,80,0.06) 10px, rgba(255,200,80,0.06) 12px
-                );
+                url('https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1400&h=600&fit=crop') center/cover;
         }
-        .b1 { left: 5%; width: 60px; height: 180px; }
-        .b2 { left: 10%; width: 45px; height: 240px; }
-        .b3 { left: 16%; width: 70px; height: 200px; }
-        .b4 { left: 24%; width: 50px; height: 160px; }
-        .b5 { left: 30%; width: 80px; height: 270px; }
-        .b6 { left: 38%; width: 55px; height: 190px; }
-        .b7 { left: 45%; width: 65px; height: 230px; }
-        .b8 { left: 52%; width: 40px; height: 150px; }
-        .b9 { left: 58%; width: 75px; height: 260px; }
-        .b10 { left: 66%; width: 50px; height: 200px; }
-        .b11 { left: 72%; width: 60px; height: 180px; }
-        .b12 { left: 78%; width: 45px; height: 220px; }
-        .b13 { left: 84%; width: 70px; height: 170px; }
-        .b14 { left: 90%; width: 55px; height: 210px; }
-
-        .hero-light-trail {
-            position: absolute;
-            bottom: 70px;
-            left: 0;
-            right: 0;
-            height: 80px;
-            overflow: hidden;
-        }
-        .light-trail {
-            position: absolute;
-            height: 3px;
-            border-radius: 2px;
-            filter: blur(1px);
-        }
-        .lt1 {
-            bottom: 30px;
-            left: -10%;
-            width: 120%;
-            background: linear-gradient(90deg, transparent, #e88a20, #f0a030, #e88a20, transparent);
-            transform: perspective(400px) rotateX(2deg);
-        }
-        .lt2 {
-            bottom: 40px;
-            left: -5%;
-            width: 110%;
-            background: linear-gradient(90deg, transparent, #cc7018, #e08828, #cc7018, transparent);
-            height: 2px;
-            transform: perspective(400px) rotateX(3deg);
-        }
-        .lt3 {
-            bottom: 20px;
-            left: -8%;
-            width: 115%;
-            background: linear-gradient(90deg, transparent, #ff9933, #ffaa44, #ff9933, transparent);
-            height: 2px;
-            opacity: 0.6;
-        }
+        .hero-skyline, .hero-light-trail { display: none; }
 
         .hero-content {
             position: relative;
@@ -376,45 +274,19 @@
         }
 
         .hc-1 .help-card-bg {
-            background: linear-gradient(135deg, #e8e0d8, #d4c8b8);
-        }
-        .hc-1 .help-card-bg::before {
-            content: '';
-            position: absolute;
-            bottom: 20%;
-            left: 10%;
-            width: 80%;
-            height: 50%;
-            background: linear-gradient(135deg, #f0e8e0, #e0d4c8);
-            border-radius: 8px;
-            transform: rotate(-5deg);
+            background: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=500&fit=crop') center/cover;
         }
         .hc-2 .help-card-bg {
-            background: linear-gradient(135deg, #e0ddd8, #c8c4b8);
+            background: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=500&fit=crop') center/cover;
         }
         .hc-3 .help-card-bg {
-            background: linear-gradient(135deg, #d8e0d4, #b8c8b0);
+            background: url('https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=400&h=500&fit=crop') center/cover;
         }
         .hc-4 .help-card-bg {
-            background: linear-gradient(135deg, #d4dce0, #b0c0c8);
+            background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&h=500&fit=crop') center/cover;
         }
         .hc-5 .help-card-bg {
-            background: linear-gradient(135deg, #ddd8d4, #c0b8b0);
-        }
-
-        /* Person silhouettes via pseudo-elements */
-        .hc-1 .help-card-bg::after,
-        .hc-2 .help-card-bg::after,
-        .hc-5 .help-card-bg::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            width: 60%;
-            height: 70%;
-        }
-        .hc-1 .help-card-bg::after {
-            left: 20%;
-            background: radial-gradient(ellipse at 50% 30%, rgba(100,80,60,0.3) 0%, transparent 60%);
+            background: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=500&fit=crop') center/cover;
         }
 
         /* ---- Announcements ---- */
@@ -630,27 +502,6 @@
     <!-- Hero Banner -->
     <section class="hero">
         <div class="hero-bg"></div>
-        <div class="hero-skyline">
-            <div class="building b1"></div>
-            <div class="building b2"></div>
-            <div class="building b3"></div>
-            <div class="building b4"></div>
-            <div class="building b5"></div>
-            <div class="building b6"></div>
-            <div class="building b7"></div>
-            <div class="building b8"></div>
-            <div class="building b9"></div>
-            <div class="building b10"></div>
-            <div class="building b11"></div>
-            <div class="building b12"></div>
-            <div class="building b13"></div>
-            <div class="building b14"></div>
-        </div>
-        <div class="hero-light-trail">
-            <div class="light-trail lt1"></div>
-            <div class="light-trail lt2"></div>
-            <div class="light-trail lt3"></div>
-        </div>
         <div class="hero-content">
             <div class="hero-label">Regulatory Advisory</div>
             <h1>Distribution Rate Updates this November</h1>
