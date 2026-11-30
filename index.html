@@ -383,58 +383,6 @@
             justify-content: space-between;
         }
 
-        /* ---- Chat Button ---- */
-        .chat-nudge {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 999;
-        }
-        .chat-nudge-label {
-            position: absolute;
-            bottom: calc(100% + 10px);
-            right: 0;
-            background: #fff;
-            color: #333;
-            font-size: 13px;
-            font-weight: 500;
-            padding: 10px 16px;
-            border-radius: 10px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-            white-space: nowrap;
-            animation: fadeInUp 0.4s ease 1.5s both;
-        }
-        .chat-nudge-label::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            right: 24px;
-            border: 7px solid transparent;
-            border-top-color: #fff;
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .chat-fab {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: #00843d;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 16px rgba(0,132,61,0.35);
-            transition: all 0.2s;
-        }
-        .chat-fab:hover {
-            transform: scale(1.08);
-            box-shadow: 0 6px 24px rgba(0,132,61,0.45);
-        }
-        .chat-fab svg { width: 26px; height: 26px; fill: #fff; }
-
         @media (max-width: 1024px) {
             .help-cards { grid-template-columns: repeat(3, 1fr); }
             .hero h1 { font-size: 36px; }
@@ -619,29 +567,25 @@
         </div>
     </footer>
 
-    <!-- Chat FAB (placeholder for Salesforce Messaging for Web) -->
-    <div class="chat-nudge" id="chatNudge">
-        <div class="chat-nudge-label">Need help with your bill?</div>
-        <button class="chat-fab" onclick="openChat()" title="Chat with us">
-            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
-        </button>
-    </div>
-
-    <script>
-        function openChat() {
-            // =====================================================
-            // SALESFORCE MESSAGING FOR WEB
-            // =====================================================
-            // Replace with your org's Messaging for Web snippet.
-            // The snippet auto-renders the Salesforce chat widget.
-            // Once active, remove the .chat-nudge div above.
-            //
-            // Snippet location in Setup:
-            //   Messaging Settings > Messaging for Web > Deployment > Code Snippet
-            //
-            alert('Salesforce Messaging for Web chat widget goes here.\n\nReplace with your org\'s embedded snippet code.');
-        }
+    <!-- Salesforce Messaging for Web (Ivy chat bot) -->
+    <script type='text/javascript'>
+        function initEmbeddedMessaging() {
+            try {
+                embeddedservice_bootstrap.settings.language = 'en_US';
+                embeddedservice_bootstrap.init(
+                    '00Dfj00000rtXSa',
+                    'Meralco_Web_Chat',
+                    'https://trailsignup-1d15c843aceefc.my.site.com/ESWMeralcoWebCh1795962665540',
+                    {
+                        scrt2URL: 'https://trailsignup-1d15c843aceefc.my.salesforce-scrt.com'
+                    }
+                );
+            } catch (err) {
+                console.error('Error loading Embedded Messaging: ', err);
+            }
+        };
     </script>
+    <script type='text/javascript' src='https://trailsignup-1d15c843aceefc.my.site.com/ESWMeralcoWebCh1795962665540/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
 
 </body>
 </html>
